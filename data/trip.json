@@ -88,11 +88,12 @@
       "items": [
         { "time": "07:45", "type": "move", "title": "숙소 출발 → 다후춘", "note": "DiDi 6인승 · 강 건너 약 20분 · 짐은 방에 두고" },
         { "time": "08:05", "type": "food", "title": "아침: 생젠 · 카레 소고기 수프", "placeId": "dahuchun", "note": "08:00 개점 · 만두가 싫으면 수프만 · 줄 설 수 있어요" },
-        { "time": "08:50", "type": "move", "title": "숙소로", "note": "DiDi 6인승 · 약 20분 · 체크아웃 전 짐 정리" },
-        { "time": "09:30", "type": "hotel", "title": "체크아웃", "placeId": "hotel" },
-        { "time": "10:30", "type": "move", "title": "DiDi 6인승 → 푸둥공항", "placeId": "didi", "reservation": "recommended", "note": "전날 밤 예약 · 약 50분" },
-        { "time": "11:30", "type": "flight", "title": "대한항공 체크인", "placeId": "pvg", "note": "출발 2시간 30분 전" },
-        { "time": "12:30", "type": "food", "title": "공항에서 간단히 점심", "placeId": "pvg" },
+        { "time": "08:50", "type": "move", "title": "숙소로", "note": "DiDi 6인승 · 약 20분" },
+        { "time": "09:10", "type": "hotel", "title": "숙소에서 휴식 · 짐 정리", "placeId": "hotel" },
+        { "time": "10:15", "type": "hotel", "title": "체크아웃", "placeId": "hotel", "note": "여권 · 휴대폰 충전기 · 금고 확인" },
+        { "time": "10:30", "type": "move", "title": "DiDi 6인승 → 푸둥공항", "placeId": "didi", "reservation": "recommended", "note": "전날 밤 예약 · 약 50분 · 캐리어 4개" },
+        { "time": "11:30", "type": "flight", "title": "공항 도착 · 대한항공 체크인", "placeId": "pvg", "note": "출발 2시간 30분 전 · 1터미널 (전날 대한항공 앱에서 확인)" },
+        { "time": "12:30", "type": "food", "title": "출국 심사 후 간단히 점심", "placeId": "pvg", "note": "보안 검색 · 출국 심사는 보통 30분 안팎" },
         { "time": "14:00", "type": "flight", "title": "인천행 출발", "placeId": "pvg", "reservation": "done" },
         { "time": "17:10", "type": "flight", "title": "인천 도착", "placeId": "icn" }
       ]
@@ -108,7 +109,7 @@
       "id": "pvg", "category": "transport", "name": "상하이 푸둥국제공항", "nameZh": "上海浦东国际机场",
       "address": "상하이시 푸둥신구 치창다다오", "addressZh": "上海市浦东新区 浦东国际机场",
       "map": "上海浦东国际机场",
-      "tip": "터미널(T1/T2)은 출발 전 대한항공 앱에서 확인 · 두 터미널 사이는 무료 셔틀버스 · 출국 심사 후 면세점"
+      "tip": "대한항공은 보통 1터미널(T1) · 전날 대한항공 앱에서 다시 확인 · 두 터미널 사이는 무료 셔틀버스 · 체크인 마감은 보통 출발 50~60분 전 · 출국 심사 후 면세점"
     },
     {
       "id": "pickup", "category": "transport", "name": "공항 픽업 차량 (6~7인승)", "nameZh": "浦东机场接机",
