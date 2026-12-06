@@ -86,7 +86,9 @@
       "cover": { "image": "img/cover-day4.jpg", "label": "SHANGHAI · THE BUND", "credit": "Li Yang / Unsplash" },
       "weather": { "place": "상하이", "lat": 31.2304, "lon": 121.4737, "normalHigh": 11, "normalLow": 4 },
       "items": [
-        { "time": "08:00", "type": "food", "title": "아침: 생젠 · 더우장 (호텔 근처)", "placeId": "breakfast", "note": "가게는 출발 전 확정 예정" },
+        { "time": "07:45", "type": "move", "title": "숙소 출발 → 다후춘", "note": "DiDi 6인승 · 강 건너 약 20분 · 짐은 방에 두고" },
+        { "time": "08:05", "type": "food", "title": "아침: 생젠 · 카레 소고기 수프", "placeId": "dahuchun", "note": "08:00 개점 · 만두가 싫으면 수프만 · 줄 설 수 있어요" },
+        { "time": "08:50", "type": "move", "title": "숙소로", "note": "DiDi 6인승 · 약 20분 · 체크아웃 전 짐 정리" },
         { "time": "09:30", "type": "hotel", "title": "체크아웃", "placeId": "hotel" },
         { "time": "10:30", "type": "move", "title": "DiDi 6인승 → 푸둥공항", "placeId": "didi", "reservation": "recommended", "note": "전날 밤 예약 · 약 50분" },
         { "time": "11:30", "type": "flight", "title": "대한항공 체크인", "placeId": "pvg", "note": "출발 2시간 30분 전" },
@@ -328,12 +330,13 @@
       "tip": "도심 속 정원 산책 · 주말이면 부모들이 자녀의 맞선 상대를 찾는 '맞선 시장'이 열려요 · 사진은 조심스럽게"
     },
     {
-      "id": "breakfast", "category": "food", "name": "호텔 근처 아침 (생젠 · 더우장)", "nameZh": "生煎 豆浆 早餐",
-      "signature": [{ "name": "생젠 (바닥을 구운 만두)", "zh": "生煎", "pron": "셩지엔" }, { "name": "더우장 (두유)", "zh": "豆浆", "pron": "더우지앙" }],
-      "area": "호텔 근처 (확정 예정)",
-      "price": "1인 약 15~25위안",
-      "map": "早餐 浦东大道535号",
-      "tip": "생젠(바닥을 구운 만두), 더우장(두유), 유탸오(꽈배기), 츠판퇀(주먹밥) · 가게를 못 찾으면 호텔 1층 이튼 카페"
+      "id": "dahuchun", "category": "food", "name": "다후춘 생젠 쓰촨중루 본점", "nameZh": "大壶春 四川中路店",
+      "signature": [{ "name": "생젠 (바닥을 구운 고기만두)", "zh": "生煎", "pron": "셩지엔" }, { "name": "카레 소고기 수프 (만두 대신)", "zh": "咖喱牛肉汤", "pron": "까리 니우러우 탕" }],
+      "area": "와이탄 근처 (강 건너 푸시)", "address": "황푸구 쓰촨중루 136호",
+      "addressZh": "上海市黄浦区四川中路136号 大壶春",
+      "price": "1인 약 20~50위안",
+      "map": "大壶春 四川中路",
+      "tip": "1932년부터 이어 온 생젠 노포 · 미쉐린 가이드 소개 · 월요일 08:00 개점 (자료에 따라 07:00) · 주문하고 자리 잡는 셀프 방식 · 생젠 속 국물이 뜨거우니 조금 베어 식혀 먹기 · 카레 수프는 살짝 매콤 · 구글 지도엔 쓰촨난루 11호로 나오기도 하지만 문패는 136호"
     },
 
     {
@@ -360,7 +363,7 @@
     { "id": "f-yangrou", "name": "양꼬치", "placeIds": ["henjiu"] },
     { "id": "f-kaoyu", "name": "카오위 (생선구이)", "placeIds": ["kaoyu"] },
     { "id": "f-noodle", "name": "상하이 국수 브런치", "placeIds": ["dexingguan"] },
-    { "id": "f-shengjian", "name": "생젠 · 더우장 아침", "placeIds": ["breakfast"] }
+    { "id": "f-shengjian", "name": "생젠 아침 (다후춘)", "placeIds": ["dahuchun"] }
   ],
 
   "shoppingList": [
