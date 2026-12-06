@@ -62,7 +62,8 @@
     zoom: '<circle cx="11" cy="11" r="7"/><path d="m20 20-4-4M8 11h6M11 8v6"/>',
     chat: '<path d="M21 12a8 8 0 0 1-8 8H4l2.2-3.3A8 8 0 1 1 21 12z"/><path d="M8.5 12h7M8.5 9h7"/>',
     volume: '<path d="M4 9.5v5h3.5l4.5 4v-13l-4.5 4H4z"/><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"/>',
-    list: '<path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.5" cy="6" r="1"/><circle cx="4.5" cy="12" r="1"/><circle cx="4.5" cy="18" r="1"/>'
+    list: '<path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.5" cy="6" r="1"/><circle cx="4.5" cy="12" r="1"/><circle cx="4.5" cy="18" r="1"/>',
+    copy: '<rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/>'
   };
   function icon(name, cls) {
     return '<svg class="ico' + (cls ? ' ' + cls : '') + '" viewBox="0 0 24 24" aria-hidden="true">' + (ICON[name] || '') + '</svg>';
@@ -438,11 +439,64 @@
       '<span class="prep-sum"><b>중국어 카드 ' + ph.length + '가지</b><span class="muted">누르면 크게 보여 줘요</span></span>' +
       '<span class="chev">' + icon('chev', 'sm') + '</span></summary><div class="phrases">' +
       ph.map(function (p) { return '<button class="phrase" data-phrase="' + esc(p.id) + '"><span>' + esc(p.ko) + '</span>' + icon('zoom', 'sm') + '</button>'; }).join('') +
-      '</div></details>' +
+      '</div></details>' + renderMapWords() +
       (fx ? '<div class="card"><b>위안화 환산</b>' +
         '<div class="fx-row"><input id="fx-input" type="number" inputmode="decimal" min="0" placeholder="금액 입력" aria-label="위안 금액"><span class="unit">위안</span></div>' +
         '<div class="fx-result" id="fx-result" aria-live="polite">0원</div>' +
         '<div class="muted">1위안 = 약 ' + esc(fx.rate) + '원 · ' + (+d[1]) + '/' + (+d[2]) + ' 환율 기준 어림값</div></div>' : '');
+  }
+  // 고덕지도 검색어: 앱에 나오는 장소의 현지 표기를 일정 순서대로 모아 누르면 복사
+  function renderMapWords() {
+    var seenWord = {}, seenId = { icn: true, pickup: true, didi: true, tour: true }, groups = [];   // 인천공항과 교통 수단 항목은 제외
+    function add(list, id) {
+      var p = placeById[id];
+      if (!p || seenId[id] || !p.map || seenWord[p.map]) return;
+      seenId[id] = seenWord[p.map] = true;
+      list.push(p);
+    }
+    trip.days.forEach(function (d) {
+      var list = [];
+      d.items.forEach(function (it) {
+        (it.choices ? it.choices.map(function (c) { return c.placeId; }) : [it.placeId]).forEach(function (id) { add(list, id); });
+      });
+      if (list.length) groups.push({ label: d.label + ' · ' + dateLabel(d.date), list: list });
+    });
+    var rest = [];
+    trip.places.forEach(function (p) { add(rest, p.id); });
+    if (rest.length) groups.push({ label: '쇼핑 · 기타', list: rest });
+    var count = groups.reduce(function (n, g) { return n + g.list.length; }, 0);
+    return '<details class="card tool"' + (params.get('prep') === '1' ? ' open' : '') + '><summary><span class="tile t-flight">' + icon('nav') + '</span>' +
+      '<span class="prep-sum"><b>고덕지도 검색어 ' + count + '곳</b><span class="muted">누르면 복사 → 고덕지도 검색창에 붙여넣기</span></span>' +
+      '<span class="chev">' + icon('chev', 'sm') + '</span></summary>' +
+      groups.map(function (g) {
+        return '<div class="cw-day">' + esc(g.label) + '</div><div class="phrases">' + g.list.map(function (p) {
+          return '<button class="copyrow" data-copy="' + esc(p.map) + '"><span class="ck"><span class="ko">' + esc(p.name) + '</span>' +
+            '<span class="zh" lang="zh-CN">' + esc(p.map) + '</span></span><span class="cp-state"></span>' + icon('copy', 'sm') + '</button>';
+        }).join('') + '</div>';
+      }).join('') + '</details>';
+  }
+  // 클립보드 복사 (지원하지 않는 브라우저는 예전 방식으로)
+  function copyText(text, btn) {
+    var st = btn.querySelector('.cp-state');
+    function done(ok) {
+      btn.classList.toggle('copied', ok);
+      if (st) st.textContent = ok ? '복사됨' : '복사 안 됨';
+      clearTimeout(btn._t);
+      btn._t = setTimeout(function () { btn.classList.remove('copied'); if (st) st.textContent = ''; }, 1800);
+    }
+    function fallback() {
+      try {
+        var ta = document.createElement('textarea');
+        ta.value = text; ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed'; ta.style.opacity = '0';
+        document.body.appendChild(ta); ta.select();
+        var ok = document.execCommand('copy');
+        document.body.removeChild(ta);
+        done(ok);
+      } catch (e) { done(false); }
+    }
+    if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(text).then(function () { done(true); }, fallback);
+    else fallback();
   }
   function updateFx(input) {
     var v = parseFloat(input.value), out = document.getElementById('fx-result');
@@ -725,6 +779,8 @@
     if (dayBtn) { state.dayIndex = +dayBtn.dataset.day; save('dayIndex', state.dayIndex); render(); return; }
     if (e.target.closest('input, label')) return;
     if (e.target.closest('[data-hotel]')) { goHotel(); return; }
+    var cp = e.target.closest('[data-copy]');
+    if (cp) { copyText(cp.dataset.copy, cp); return; }
     var ph = e.target.closest('[data-phrase]');
     if (ph) { openPhrase(ph.dataset.phrase); return; }
     var pl = e.target.closest('[data-place]');
