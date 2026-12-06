@@ -599,6 +599,9 @@
       (p.nameZh && !card ? '<div class="ja">현지 표기 · <span lang="zh-CN">' + esc(p.nameZh) + '</span></div>' : '') + '</div></div>' +
       badge(p.reservation) + card + sig +
       '<ul class="info">' + rows.map(function (r) { return '<li>' + icon(r[0]) + '<span>' + esc(r[1]) + '</span></li>'; }).join('') + '</ul>' +
+      // 관광지 이야기: 부모님께 설명해 드릴 역사와 최근 소식
+      (p.story && p.story.length ? '<div class="story"><div class="l">' + icon('chat', 'sm') + '부모님께 들려드릴 이야기</div><ul>' +
+        p.story.map(function (s) { return '<li>' + esc(s) + '</li>'; }).join('') + '</ul></div>' : '') +
       (p.tip ? '<div class="tip">' + icon('bulb') + '<span>' + esc(p.tip) + '</span></div>' : '') +
       '<div class="actions">' +
         '<a class="btn primary' + (IS_IOS ? '' : ' full') + '" href="' + esc(amapUrl(q)) + '" target="_blank" rel="noopener">' + icon('nav') + '고덕지도</a>' +

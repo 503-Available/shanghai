@@ -386,6 +386,14 @@ details[open].card summary .chev { transform: rotate(90deg); }
   font-family: "PingFang SC", "Noto Sans SC", "Microsoft YaHei", "Source Han Sans SC", sans-serif; }
 .sheet.zoomed .sig { display: none; }
 
+/* 관광지 이야기 (부모님께 들려드릴 이야기) */
+.story { margin-top: 14px; padding: 12px 14px; background: var(--surface-2); border-radius: 14px; }
+.story .l { display: flex; align-items: center; gap: 6px; font-size: 13.5px; font-weight: 800; color: var(--accent); }
+.story ul { margin: 8px 0 0; padding-left: 18px; }
+.story li { font-size: 15.5px; line-height: 1.6; margin-top: 6px; }
+.story li:first-child { margin-top: 0; }
+.sheet.zoomed .story { display: none; }
+
 /* ---------- 15. 상하이 추가: 호텔로 버튼 (Day별 일정 맨 아래) ---------- */
 .hotel-btn {
   width: fit-content; margin: 14px 0 0 auto; min-height: 46px; padding: 0 18px; gap: 6px;

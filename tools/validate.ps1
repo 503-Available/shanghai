@@ -51,6 +51,10 @@ foreach ($p in $trip.places) {
   }
   if ($p.reservation -and ($validResv -notcontains $p.reservation)) { Err "place $($p.id): bad reservation '$($p.reservation)'" }
   if ($p.tel -and ($p.tel -notmatch '^[0-9\-]+$')) { Err "place $($p.id): bad tel '$($p.tel)'" }
+  foreach ($s in $p.story) {
+    if ($s -match ('[' + [char]0x4E00 + '-' + [char]0x9FFF + ']')) { Err "place $($p.id): story must be Korean only ($s)" }
+  }
+  if ($p.category -eq 'sight' -and -not $p.story) { Warn "place $($p.id): sight has no story" }
 }
 
 # 4. Days: dates in range and consecutive, times valid and ascending, references
