@@ -13,6 +13,7 @@
       "label": "Day 1",
       "theme": "도착 · 루자쭈이 · 와이탄 야경",
       "cover": { "image": "img/cover-day1.jpg", "label": "SHANGHAI · LUJIAZUI", "credit": "Denys Nevozhai / Unsplash" },
+      "rain": ["강변 산책 대신 정대광장이나 IFC몰 안에서 쉬며 차지 마시기 (둘 다 동방명주 근처 실내)", "페리 대신 DiDi 6인승으로 강 건너 와이탄까지 약 15분", "와이탄은 비가 와도 조명은 켜져요 · 우산 쓰고 짧게 보고 난징루 상점가로"],
       "weather": { "place": "상하이", "lat": 31.2304, "lon": 121.4737, "normalHigh": 11, "normalLow": 4 },
       "items": [
         { "time": "08:25", "type": "flight", "title": "인천 출발 (대한항공)", "placeId": "icn", "reservation": "done" },
@@ -21,9 +22,12 @@
         { "time": "12:00", "type": "hotel", "title": "호텔에 짐 맡기기", "placeId": "hotel", "reservation": "done" },
         { "time": "12:30", "type": "food", "title": "점심: 둘 중 골라요", "choices": [{ "placeId": "sijiminfu", "label": "베이징덕 · 사계민복" }, { "placeId": "waipojia", "label": "외할머니집" }], "note": "사계민복은 호텔에서 차로 약 10분 · 외할머니집은 강 건너 약 20분" },
         { "time": "14:00", "type": "sight", "title": "동방명주", "placeId": "pearl", "note": "사계민복에서 도보 약 5분 · 외할머니집에서 차로 약 20분" },
-        { "time": "15:30", "type": "hotel", "title": "체크인 · 휴식", "placeId": "hotel" },
-        { "time": "17:30", "type": "move", "title": "와이탄으로 이동", "note": "DiDi 6인승 · 강 건너 약 15분" },
-        { "time": "18:00", "type": "sight", "title": "와이탄 야경", "placeId": "bund", "note": "겨울엔 18:00 점등 · 강바람이 차가워요" },
+        { "time": "15:30", "type": "hotel", "title": "체크인 · 30분 휴식", "placeId": "hotel" },
+        { "time": "16:00", "type": "move", "title": "루자쭈이 강변으로 이동", "note": "DiDi 6인승 · 약 10분" },
+        { "time": "16:10", "type": "sight", "title": "루자쭈이 강변 산책", "placeId": "riverside", "note": "강 건너 와이탄 풍경 · 5시 전후 해 질 무렵" },
+        { "time": "16:40", "type": "food", "title": "차지 밀크티", "placeId": "chagee", "note": "가까운 지점은 고덕지도 버튼으로 찾기" },
+        { "time": "17:20", "type": "move", "title": "페리로 강 건너기", "placeId": "ferry", "note": "둥창루 선착장 → 진링둥루 선착장 · 약 10분 · 1인 약 2위안" },
+        { "time": "17:35", "type": "sight", "title": "와이탄 산책 · 야경", "placeId": "bund", "note": "남쪽에서 북쪽으로 걸으며 18:00 점등 · 강바람이 차가워요" },
         { "time": "19:00", "type": "sight", "title": "난징루 보행가", "placeId": "nanjing", "note": "와이탄에서 인민광장 쪽으로 걸으며 구경 · 저녁 식당까지 약 25분" },
         { "time": "19:45", "type": "food", "title": "저녁: 카오위 (생선구이)", "placeId": "kaoyu", "note": "보행가 서쪽 끝 스마오광장 4층 · 마늘 맛으로 주문" },
         { "time": "21:15", "type": "move", "title": "호텔로", "note": "DiDi 6인승 · 약 20분" }
@@ -146,6 +150,29 @@
       "tel": "021-5879-1888",
       "map": "东方明珠广播电视塔",
       "tip": "263m 전망대 유리 바닥이 인기 · 노인 할인 여부는 매표소에 여권 보여 주며 문의 · 대기 줄이 길면 오후 늦게"
+    },
+    {
+      "id": "riverside", "category": "sight", "name": "루자쭈이 강변 산책로 (빈장다다오)", "nameZh": "陆家嘴滨江大道",
+      "area": "루자쭈이 강변", "address": "상하이시 푸둥신구 빈장다다오",
+      "addressZh": "上海市浦东新区滨江大道",
+      "price": "무료",
+      "map": "陆家嘴滨江大道",
+      "tip": "강을 따라 평지 산책로 · 벤치가 많아 부모님 쉬어 가기 좋아요 · 강 건너 와이탄 옛 건물이 정면 · 남쪽으로 걸어가면 둥창루 선착장"
+    },
+    {
+      "id": "chagee", "category": "food", "name": "차지 (바왕차지) 밀크티", "nameZh": "霸王茶姬",
+      "signature": [{ "name": "보야쥐에시엔 (자스민 밀크티)", "zh": "伯牙绝弦", "pron": "보야 쥐에시엔" }],
+      "area": "루자쭈이 근처 지점 (고덕지도로 검색)",
+      "map": "霸王茶姬",
+      "tip": "중국 전역에 있는 밀크티 체인 · 고덕지도 버튼을 누르면 가까운 지점이 나와요 · 당도와 얼음을 고를 수 있어요 · 겨울엔 따뜻한 것 추천"
+    },
+    {
+      "id": "ferry", "category": "transport", "name": "둥창루 선착장 (페리)", "nameZh": "东昌路渡口",
+      "area": "루자쭈이 강변 → 와이탄 남쪽", "address": "상하이시 푸둥신구 둥창루 선착장",
+      "addressZh": "上海市浦东新区东昌路渡口",
+      "price": "1인 약 2위안",
+      "map": "东昌路渡口",
+      "tip": "진링둥루 선착장행 일반 페리 · 약 10분 · 알리페이·위챗·교통카드 · 막배는 18:15~18:30으로 자료마다 달라 현장 확인 · 놓치면 DiDi로 강 건너 약 15분"
     },
     {
       "id": "bund", "category": "sight", "name": "와이탄 (황푸강 야경)", "nameZh": "外滩",
