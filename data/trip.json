@@ -18,7 +18,7 @@
       "items": [
         { "time": "08:25", "type": "flight", "title": "인천 출발 (대한항공)", "placeId": "icn", "reservation": "done" },
         { "time": "09:45", "type": "flight", "title": "푸둥공항 도착", "placeId": "pvg", "note": "입국 심사 약 1시간 · 내리면 와이파이 도시락부터 켜기" },
-        { "time": "11:00", "type": "move", "title": "예약 픽업 차량 → 호텔", "placeId": "pickup", "reservation": "required", "note": "약 50분 · 기사님이 이름 피켓 들고 도착장에서 대기" },
+        { "time": "11:00", "type": "move", "title": "예약 픽업 차량 → 호텔", "placeId": "pickup", "reservation": "done", "note": "마이리얼트립 (중국가자) · 약 50분 · 기사님이 이름 피켓 들고 도착장에서 대기" },
         { "time": "12:00", "type": "hotel", "title": "호텔에 짐 맡기기", "placeId": "hotel", "reservation": "done" },
         { "time": "12:30", "type": "food", "title": "점심: 둘 중 골라요", "choices": [{ "placeId": "sijiminfu", "label": "베이징덕 · 사계민복" }, { "placeId": "waipojia", "label": "외할머니집" }], "note": "사계민복은 호텔에서 차로 약 10분 · 외할머니집은 강 건너 약 20분" },
         { "time": "14:00", "type": "sight", "title": "동방명주", "placeId": "pearl", "note": "사계민복에서 도보 약 5분 · 외할머니집에서 차로 약 20분" },
@@ -115,8 +115,8 @@
       "id": "pickup", "category": "transport", "name": "공항 픽업 차량 (6~7인승)", "nameZh": "浦东机场接机",
       "area": "푸둥공항 도착장 → 호텔",
       "map": "上海浦东国际机场",
-      "tip": "클룩·트립닷컴에서 예약 · 짐은 큰 캐리어 2개 + 작은 캐리어 2개로 입력 · 항공편 번호를 넣으면 지연돼도 기다려 줘요",
-      "reservation": "required"
+      "tip": "마이리얼트립 (중국가자)로 예약 완료 · 기사님 연락 방법과 만나는 곳은 예약 확인서로 확인 · 입국 심사 후 와이파이 도시락부터 켜고 연락 확인",
+      "reservation": "done"
     },
     {
       "id": "didi", "category": "transport", "name": "DiDi 6인승 (호텔 → 공항)", "nameZh": "滴滴 六座",
@@ -393,7 +393,7 @@
     { "id": "r-flight", "title": "대한항공 왕복", "when": "12/11 08:25 출발 · 12/14 14:00 귀국", "status": "done", "placeId": "pvg" },
     { "id": "r-hotel", "title": "디 이튼 호텔 상하이 (3박)", "when": "12/11 ~ 12/14", "status": "done", "placeId": "hotel" },
     { "id": "r-tour", "title": "우전 수향마을 일일투어", "when": "12/13 12:45 모임 · 13:00 출발 · 22:00 해산", "status": "done", "placeId": "gch", "how": "모임·해산: 그랜드센트럴호텔" },
-    { "id": "r-pickup", "title": "공항 픽업 6~7인승 (5인 · 캐리어 4개)", "when": "12/11 09:45 도착편", "status": "required", "placeId": "pickup", "how": "클룩 · 트립닷컴" },
+    { "id": "r-pickup", "title": "공항 픽업 6~7인승 (5인 · 캐리어 4개)", "when": "12/11 09:45 도착편", "status": "done", "placeId": "pickup", "how": "마이리얼트립 (중국가자)" },
     { "id": "r-didi", "title": "DiDi 6인승 호텔 → 공항", "when": "12/14 10:30", "status": "recommended", "placeId": "didi", "how": "전날 밤 알리페이 DiDi에서 예약" },
     { "id": "r-duck", "title": "사계민복 베이징덕 (5인)", "when": "12/11 12:30 · 점심을 베이징덕으로 고를 때", "status": "recommended", "placeId": "sijiminfu", "how": "따중뎬핑 앱 또는 호텔 컨시어지에 부탁" },
     { "id": "r-pearl", "title": "동방명주 입장권", "when": "12/11 14:00", "status": "recommended", "placeId": "pearl", "how": "클룩 · 트립닷컴 온라인 구매" },
